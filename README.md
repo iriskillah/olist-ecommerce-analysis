@@ -7,7 +7,7 @@ This project uses the Olist dataset to analyze marketplace sales, delivery perfo
 | Area | Status |
 | --- | --- |
 | Delivery performance | Complete |
-| Customer satisfaction | Next. Compare review scores for on-time and late deliveries. |
+| Customer ratings by product category | Complete |
 | Marketplace sales | Planned. Analyze monthly item sales and sales by product category. |
 
 ## Delivery Performance Analysis (Power BI)
@@ -72,14 +72,30 @@ Of the **96,470 delivered orders with a recorded actual delivery date and an est
 4. Kept delivery eligibility separate from duration eligibility. A missing carrier date does not exclude an otherwise eligible order from the late rate, but it does exclude that order from carrier-to-delivery duration calculations.
 5. Investigated the largest variances and retained the flagged records. Across the eligible orders, 52 (0.05%) arrived more than 90 days before or after the estimate.
 
+## Customer Ratings by Product Category
+
+**Which product categories had the highest share of low-rated orders?** Of the 95,671 eligible reviewed orders, 13,254 (13.85%) received only 1- or 2-star reviews. I ranked the 51 of 73 categories with at least 100 eligible reviewed orders. Without that minimum, a category with one low-rated order out of two would have ranked first at 50%.
+
+| Highest-ranked categories | Eligible reviewed orders | Low-rated orders | Low-rating rate |
+| --- | ---: | ---: | ---: |
+| Men’s clothing | 110 | 28 | 25.45% |
+| Office furniture | 1,246 | 278 | 22.31% |
+| Audio | 341 | 73 | 21.41% |
+
+Men’s clothing ranked first by rate. Office furniture had nearly ten times as many low-rated orders, making its customer comments a good starting point for investigating recurring issues.
+
+**How I counted orders.** Each order counted once and qualified only if every item belonged to the same known category. I classified an order as low-rated when all its review scores were 1 or 2, and non-low when all were 3–5. I excluded orders with scores in both groups. The overall rate includes all 73 categories. The 100-order minimum applies only to the ranking.
+
+![Customer ratings by product category in Power BI, with overall metrics and ranked category rates](screenshots/customer-ratings-by-category.png)
+
 ## Next Analysis: Delivery Delays and Customer Reviews
 
 **Question:** Were late orders more likely to receive a 1- or 2-star review?
 
-1. Import `olist_order_reviews_dataset.csv` and check for missing or repeated `order_id` values. If an order has multiple review records, document how I choose one valid score before joining reviews to orders.
+1. Join the order-level review classification to eligible delivered orders by `order_id`. Include multi-category orders in this comparison because delivery timing applies to the whole order.
 2. Compare on-time and late orders using the same delivery eligibility rules as the current report. For each group, show eligible orders, orders with a valid review, and review coverage.
 3. Calculate the share of reviewed orders rated 1 or 2 stars in each group. Use review coverage to put the comparison in context.
 
 ## Data source
 
-The Excel workbook uses the orders table. The Power BI report also uses the customers table to group orders by customer state. Both come from the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). The source dataset is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+The Delivery Analysis uses the orders and customers tables. The category ratings analysis uses order reviews, order items, and products from [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). The source dataset is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
