@@ -1,13 +1,14 @@
 # Olist E-Commerce Analysis
 
-This project uses the Olist dataset to analyze marketplace sales, delivery performance, and customer satisfaction.
+This project uses the Olist dataset to analyze delivery performance and customer review scores. Marketplace sales analysis is planned.
 
 **Project status**
 
 | Area | Status |
 | --- | --- |
 | Delivery performance | Complete |
-| Customer ratings by product category | Complete |
+| Low ratings by product category | Complete |
+| Delivery timing and customer reviews | Complete |
 | Marketplace sales | Planned. Analyze monthly item sales and sales by product category. |
 
 ## Delivery Performance Analysis (Power BI)
@@ -72,7 +73,7 @@ Of the **96,470 delivered orders with a recorded actual delivery date and an est
 4. Kept delivery eligibility separate from duration eligibility. A missing carrier date does not exclude an otherwise eligible order from the late rate, but it does exclude that order from carrier-to-delivery duration calculations.
 5. Investigated the largest variances and retained the flagged records. Across the eligible orders, 52 (0.05%) arrived more than 90 days before or after the estimate.
 
-## Customer Ratings by Product Category
+## Low Ratings by Product Category
 
 **Which product categories had the highest share of low-rated orders?** Of the 95,671 eligible reviewed orders, 13,254 (13.85%) received only 1- or 2-star reviews. I ranked the 51 of 73 categories with at least 100 eligible reviewed orders. Without that minimum, a category with one low-rated order out of two would have ranked first at 50%.
 
@@ -88,14 +89,21 @@ Men’s clothing ranked first by rate. Office furniture had nearly ten times as 
 
 ![Customer ratings by product category in Power BI, with overall metrics and ranked category rates](screenshots/customer-ratings-by-category.png)
 
-## Next Analysis: Delivery Delays and Customer Reviews
+## Delivery Timing and Customer Reviews
 
-**Question:** Were late orders more likely to receive a 1- or 2-star review?
+**Were late deliveries more likely to receive low ratings?** Among orders with eligible reviews, **62.41%** of late deliveries received only 1- or 2-star reviews, compared with **9.23%** of on-time deliveries. The difference was **53.18 percentage points**.
 
-1. Join the order-level review classification to eligible delivered orders by `order_id`. Include multi-category orders in this comparison because delivery timing applies to the whole order.
-2. Compare on-time and late orders using the same delivery eligibility rules as the current report. For each group, show eligible orders, orders with a valid review, and review coverage.
-3. Calculate the share of reviewed orders rated 1 or 2 stars in each group. Use review coverage to put the comparison in context.
+| Delivery timing | Eligible deliveries | Rated orders | Review coverage | Low-rated orders | Low-rating rate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Late | 6,534 | 6,371 | 97.51% | 3,976 | 62.41% |
+| On time | 89,936 | 89,367 | 99.37% | 8,248 | 9.23% |
+
+![Power BI chart comparing low-rating rates for late deliveries (62.41%) and on-time deliveries (9.23%)](screenshots/delivery-timing-and-customer-reviews.png)
+
+**Where to investigate.** Of the 12,224 low-rated orders, 8,248 arrived on time. Compare comments on low-rated orders from both groups to see how often customers mention delays and which other complaints recur.
+
+**How I counted orders.** I matched reviews to the 96,470 eligible deliveries by `order_id`, including orders with items from multiple categories. An order counted as on time if it arrived on or before its estimated date. I counted each order once. An order qualified as rated when its review scores were all 1–2 or all 3–5. Orders with no review or scores in both ranges stayed in the delivery total. Review coverage is rated orders divided by eligible deliveries. The low-rating rate is low-rated orders divided by rated orders within each timing group.
 
 ## Data source
 
-The Delivery Analysis uses the orders and customers tables. The category ratings analysis uses order reviews, order items, and products from [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). The source dataset is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+The Delivery Analysis uses the orders and customers tables. The delivery timing and reviews comparison uses orders and order reviews. The category ratings analysis uses order reviews, order items, and products from [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). The source dataset is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
