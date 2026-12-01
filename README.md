@@ -1,6 +1,6 @@
 # Olist E-Commerce Analysis
 
-This project uses the Olist dataset to analyze delivery performance and customer review scores. Marketplace sales analysis is planned.
+This project uses the Olist dataset to analyze delivery performance and customer review scores.
 
 **Project status**
 
@@ -9,13 +9,13 @@ This project uses the Olist dataset to analyze delivery performance and customer
 | Delivery performance | Complete |
 | Low ratings by product category | Complete |
 | Delivery timing and customer reviews | Complete |
-| Marketplace sales | Planned. Analyze monthly item sales and sales by product category. |
+| Marketplace sales | Planned |
 
 ## Delivery Performance Analysis (Power BI)
 
 - **Delivery Overview:** Of 96,470 eligible delivered orders (orders with populated delivery and estimated delivery dates), 6,534 (6.77%) arrived late. March 2018 had the highest late rate among months with at least 100 eligible orders, at 18.96%.
 - **Delivery Exploration:** Late orders rose from 926 in February to 1,328 in March 2018. Minas Gerais and São Paulo accounted for 196 of the 402 net additional late orders (48.8%).
-- **Minas Gerais Deep Dive:** Minas Gerais was selected because it contributed the largest increase in late orders: 109, or 27.1% of the overall net increase. Furthermore, orders with the same 21- or 22-day delivery estimate were late more often in March than in February. The carrier-to-delivery P90 rose by about 7 days for the 21-day delivery estimate group and 10 days for the 22-day group. This points to transit after carrier handoff as a recommended stage to investigate.
+- **Minas Gerais Deep Dive:** I focused on Minas Gerais because it had the largest increase in late orders (109, or 27.1% of the overall net increase). Orders with 21- or 22-day delivery estimates were late more often in March than in February. Carrier-to-delivery P90 rose by about 7 days for the 21-day group and 10 days for the 22-day group.
 
 *Note: Carrier-to-delivery P90 is the time within which approximately 90% of orders with valid carrier and delivery timestamps reached the customer after carrier handoff.*
 
@@ -39,14 +39,12 @@ Each percentage above was calculated by dividing the state’s increase in late 
 
 Across eligible MG orders, median carrier-to-delivery time was similar in February and March (10.82 versus 10.97 days), while carrier-to-delivery P90 increased from 20.91 to 24.98 days. The median estimated delivery window shortened from 26 to 22 days.
 
-Comparing orders within the same estimated delivery windows:
+To see whether late rates rose even with the same estimate, I compared the 21-day and 22-day groups across both months.
 
 | Estimated window | February eligible orders | March eligible orders | February late rate | March late rate | February carrier-to-delivery P90 | March carrier-to-delivery P90 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 21 days | 48 | 91 | 12.50% | 32.97% | 20.31 days | 27.25 days |
 | 22 days | 55 | 126 | 7.27% | 26.19% | 16.90 days | 26.91 days |
-
-Both groups had higher late rates and longer carrier-to-delivery P90 in March.
 
 ## Recommendation
 
@@ -54,7 +52,7 @@ Investigate what changed in Minas Gerais deliveries between February and March 2
 
 ## Excel Validation
 
-Of the **96,470 delivered orders with a recorded actual delivery date and an estimated delivery date**, **6,534 (6.77%)** arrived after their estimated date. The remaining **89,936 (93.23%)** arrived on or before it.
+The Excel check confirmed that **89,936 of 96,470 eligible orders (93.23%)** arrived on or before their estimated date.
 
 | Delivery timing | Orders | Share of eligible orders |
 | --- | ---: | ---: |
